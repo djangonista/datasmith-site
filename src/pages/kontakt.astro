@@ -14,7 +14,7 @@ const contactPageSchema = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "name": "Kontakt",
-  "description": "Masz problem z danymi? Napisz, omówimy Twój przypadek.",
+  "description": "Opisz decyzję finansową w firmie produkcyjnej albo biurze rachunkowym.",
   "url": "https://datasmith.pl/kontakt",
   "mainEntity": {
     "@type": "Person",
@@ -24,8 +24,8 @@ const contactPageSchema = {
 ---
 
 <BaseLayout
-  title="Kontakt — DataSmith"
-  description="Napisz, która firma zjada Ci najwięcej czasu przy wyciągach. Odpowiadam w ciągu 24 godzin."
+  title="Kontakt | DataSmith"
+  description="Opisz decyzję finansową w firmie produkcyjnej albo biurze rachunkowym. Odpowiadam w ciągu 24 godzin w dni robocze."
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
@@ -35,9 +35,9 @@ const contactPageSchema = {
     <div class="mx-auto max-w-5xl">
       <div class="mb-12">
         <span class="text-xs font-semibold uppercase tracking-widest text-[#B45309]">Kontakt</span>
-        <h1 class="mt-2 text-4xl font-bold text-[#1C1917]">Porozmawiajmy</h1>
+        <h1 class="mt-2 text-4xl font-bold text-[#1C1917]">Opisz swoją decyzję</h1>
         <p class="mt-3 max-w-xl text-[#57534E]">
-          Napisz, co robisz ręcznie. Odpowiadam w ciągu 24 godzin, a pierwsze trzydzieści minut rozmowy jest bezpłatne.
+          Napisz, przed jaką decyzją stoi firma albo jakie dane chcesz policzyć. Odpowiadam mailowo w ciągu 24 godzin w dni robocze.
         </p>
       </div>
 
@@ -54,9 +54,8 @@ const contactPageSchema = {
               <h2 class="text-base font-bold text-[#1C1917]">Paweł Kowalczyk</h2>
             </div>
             <p class="mb-4 text-sm text-[#57534E]">
-              Zdejmuję z biur rachunkowych ręczną robotę, która wraca co miesiąc.
-              Rozliczanie wyciągów bankowych, listy płac przy nietypowych regulaminach.
-              Szesnaście lat przy systemach i danych.
+              Finanse Przerobowe w Praktyce. Od lat w finansach firmy produkcyjnej, blisko kontrolingu i danych. Certyfikat TOCFC.
+              Łączę halę, księgowość i zarząd jedną liczbą: ile firma zarobi na tej decyzji.
             </p>
             <div class="flex flex-col gap-3">
               <a
@@ -88,13 +87,13 @@ const contactPageSchema = {
           </div>
 
           <div class="rounded border border-[#E7E5E4] bg-[#F5F5F4] p-6">
-            <h3 class="mb-3 text-base font-bold text-[#1C1917]">Jak wygląda współpraca?</h3>
+            <h3 class="mb-3 text-base font-bold text-[#1C1917]">Jak zaczynamy?</h3>
             <ol class="flex flex-col gap-2">
               {[
-                'Rozmowa, trzydzieści minut, bezpłatnie. Mówisz, ile godzin Ci to zjada',
-                'Dostajesz wycenę w ciągu 48 godzin. Jeśli nie ma czego zdejmować, mówię to wprost',
-                'Buduję i sprawdzam na Twoich prawdziwych plikach, porównując z tym, co liczysz ręcznie',
-                'Dostajesz narzędzie, instrukcję na jedną kartkę i poprawki przez 30 dni',
+                'Opisujesz w kilku zdaniach decyzję (zakup maszyny, cena, zlecenie) albo problem z danymi w biurze',
+                'Odpisuję z pytaniami o liczby, które są potrzebne, albo mówię wprost, jeśli to nie jest temat dla mnie',
+                'Ustalamy zakres i liczymy pierwszą decyzję na danych firmy, na jednej stronie ze sprawdzalnym wyliczeniem',
+                'Jeśli decyzje wracają co miesiąc, budujemy prosty kalkulator z bieżącą opieką',
               ].map((step, i) => (
                 <li class="flex gap-3 text-sm text-[#57534E]">
                   <span class="shrink-0 font-mono text-[#B45309]">{String(i + 1).padStart(2, '0')}.</span>
@@ -107,14 +106,14 @@ const contactPageSchema = {
 
         <!-- Contact form -->
         <div class="rounded border border-[#E7E5E4] bg-[#F5F5F4] p-6">
-          <h2 class="mb-6 text-base font-bold text-[#1C1917]">Napisz mi</h2>
+          <h2 class="mb-6 text-base font-bold text-[#1C1917]">Napisz wiadomość</h2>
           <form
             id="contact-form"
             action="https://formspree.io/f/xwvndevk"
             method="POST"
             class="flex flex-col gap-4"
           >
-            <input type="hidden" name="_subject" value="Nowe zapytanie — datasmith.pl" />
+            <input type="hidden" name="_subject" value="Nowe zapytanie | datasmith.pl" />
             <div>
               <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#57534E]">Imię i firma</label>
               <input
@@ -136,13 +135,13 @@ const contactPageSchema = {
               />
             </div>
             <div>
-              <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#57534E]">Opisz problem</label>
+              <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#57534E]">Opisz decyzję lub problem</label>
               <textarea
                 name="message"
                 required
                 rows="5"
                 class="w-full rounded border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-2.5 text-sm text-[#1C1917] placeholder-[#57534E] focus:border-[#B45309] focus:outline-none resize-none"
-                placeholder="Która firma zjada najwięcej czasu przy wyciągach? Ile godzin miesięcznie na nią schodzi?"
+                placeholder="Przed jaką decyzją stoi firma (maszyna, cena, zlecenie) albo z jakimi danymi masz problem?"
               ></textarea>
             </div>
             <button
@@ -157,8 +156,8 @@ const contactPageSchema = {
             </p>
           </form>
           <div id="form-success" class="hidden flex-col gap-3 py-4">
-            <p class="text-sm font-semibold text-[#B45309]">✓ Wiadomość wysłana.</p>
-            <p class="text-xs text-[#57534E]">Odezwę się w ciągu 24h.</p>
+            <p class="text-sm font-semibold text-[#B45309]">&#10003; Wiadomość wysłana.</p>
+            <p class="text-xs text-[#57534E]">Odezwę się w ciągu 24h w dni robocze.</p>
           </div>
         </div>
       </div>

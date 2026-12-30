@@ -2,9 +2,8 @@
 import LogoMark from './LogoMark.astro';
 
 const navLinks = [
-  { href: '/#uslugi', label: 'Usługi' },
-  // Realizacje zdjete 2026-08-21: sekcja nie jest renderowana na stronie glownej,
-  // wiec link prowadzil donikad. Wraca razem z sekcja.
+  { href: '/#jak-to-dziala', label: 'Jak to działa' },
+  { href: '/wyciagi', label: 'Dla biur' },
   { href: '/o-mnie', label: 'O mnie' },
   { href: '/blog', label: 'Blog' },
   { href: '/kontakt', label: 'Kontakt' },
@@ -43,7 +42,7 @@ const currentPath = Astro.url.pathname;
       href="/kontakt"
       class="hidden rounded border border-[#B45309] px-4 py-1.5 text-sm font-semibold text-[#B45309] transition-all hover:bg-[#B45309] hover:text-[#FAFAF9] md:block"
     >
-      Porozmawiajmy
+      Opisz decyzję
     </a>
 
     <!-- Mobile menu button -->
@@ -73,7 +72,7 @@ const currentPath = Astro.url.pathname;
           href="/kontakt"
           class="inline-block rounded border border-[#B45309] px-4 py-1.5 text-sm font-semibold text-[#B45309]"
         >
-          Porozmawiajmy
+          Opisz decyzję
         </a>
       </li>
     </ul>

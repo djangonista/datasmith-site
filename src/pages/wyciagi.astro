@@ -1,0 +1,314 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Services from '../components/Services.astro';
+import Kalkulator from '../components/Kalkulator.astro';
+import Newsletter from '../components/Newsletter.astro';
+
+const faqs = [
+  { question: "Ile to kosztuje?", answer: "Klasyfikator wyciągów: 800 zł za pierwszą firmę, 500 zł od drugiej do piątej, 350 zł od szóstej. Opieka miesięczna 60 zł za pierwszą firmę i 40 zł za każdą kolejną, z sufitem 350 zł miesięcznie niezależnie od liczby firm. Przypadki złożone, czyli wiele banków albo wyciągi walutowe: 1 200 do 1 500 zł." },
+  { question: "Czy to znaczy, że przestanę patrzeć na wyciąg?", answer: "Nie. Nadal patrzysz na wynik i nadal wpisujesz go sama. Znika przechodzenie pozycji i liczenie, nie kontrola. Nie księguję i nie wprowadzam niczego za Ciebie." },
+  { question: "Pracuję w innym programie niż większość. To zadziała?", answer: "Tak, bo to dzieje się przed programem. Wynikiem jest kilka liczb, tyle ile masz kategorii, i te liczby i tak wpisujesz ręcznie w konkretne miejsce. Nie ma znaczenia, czy to Optima, Fakir, Symfonia czy arkusz." },
+  { question: "Jak długo to trwa?", answer: "Pierwsza firma: 5 do 7 dni od przekazania przykładowego pliku. Każda kolejna: 2 do 3 dni, jeśli bank i format się powtarzają." },
+  { question: "Co, jeśli bank zmieni układ pliku?", answer: "Poprawki są w cenie opieki miesięcznej. To się zdarza i jest wliczone." },
+  { question: "Czy moje dane są bezpieczne?", answer: "Przetwarzanie odbywa się lokalnie, u Ciebie. Nie wysyłam plików na zewnętrzne serwery. Umowa o poufności przed przekazaniem czegokolwiek." },
+  { question: "Masz referencje?", answer: "Uczciwie: mam jedno wdrożenie i jest opisane na tej stronie, z liczbami i bez nazwy klienta. Referencji imiennej jeszcze nie mam. Dla pierwszego klienta spoza kręgu znajomych mam ofertę pilotażową: niższa cena wdrożenia w zamian za pisemną referencję i zgodę na jawny opis." },
+];
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Klasyfikator wyciągów bankowych",
+      "description": "Wyciąg z banku wchodzi, gotowe sumy na kategorie wychodzą. Reguły przypisania ustalone raz, według podziału wydatków klienta. Kwoty w euro przeliczone po średnim kursie NBP z dnia poprzedzającego transakcję.",
+      "provider": { "@id": "https://datasmith.pl/#person" },
+      "areaServed": { "@type": "Country", "name": "PL" },
+    },
+    {
+      "@type": "Service",
+      "name": "Wyliczanie wynagrodzeń",
+      "description": "Listy płac przy nietypowym regulaminie wynagradzania, którego standardowy program nie obsługuje. Logika w jednym miejscu, razem z dokumentacją, skąd wyszła każda kwota.",
+      "provider": { "@id": "https://datasmith.pl/#person" },
+      "areaServed": { "@type": "Country", "name": "PL" },
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Narzędzia dla biur rachunkowych | DataSmith"
+  description="Klasyfikator wyciągów bankowych i narzędzia dla biur rachunkowych. Kategorie klienta, kursy NBP, wynik gotowy do weryfikacji."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <!-- HERO WYCIĄGI -->
+  <section id="heroSection" class="relative overflow-hidden px-6 py-20 md:py-28">
+    <div class="relative z-10 mx-auto grid max-w-5xl items-start gap-12 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <div class="hero-item mb-6 inline-flex items-center gap-2 rounded-full border border-[#B45309]/25 bg-[#B45309]/8 px-3 py-1" style="--hero-delay: 0ms">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#B45309]"></span>
+          <span class="text-xs font-medium text-[#B45309]">Dla biur rachunkowych</span>
+        </div>
+
+        <h1 class="hero-item text-4xl font-bold leading-tight text-[#1C1917] md:text-5xl" style="--hero-delay: 80ms">
+          <em class="not-italic text-[#B45309]">Wyciąg</em> z banku wchodzi.<br />
+          Gotowe sumy wychodzą.
+        </h1>
+
+        <p class="hero-item mt-6 text-lg leading-relaxed text-[#57534E]" style="--hero-delay: 160ms">
+          Dla biur rachunkowych, w których ktoś co miesiąc przechodzi wyciąg pozycja po pozycji,
+          przypisuje transakcje do kategorii i sumuje je ręcznie.
+          Jedna firma potrafi zająć trzy godziny. Po wdrożeniu zajmuje osiem minut.
+        </p>
+
+        <div class="hero-item mt-8 flex flex-wrap items-center gap-4" style="--hero-delay: 280ms">
+          <a
+            href="#quiz"
+            class="rounded bg-[#B45309] px-6 py-3 text-sm font-semibold text-[#FAFAF9] transition-all hover:bg-[#D97706]"
+          >
+            Policz, ile Cię to kosztuje
+          </a>
+          <a
+            href="#problem"
+            class="rounded border border-[#E7E5E4] px-6 py-3 text-sm font-medium text-[#57534E] transition-all hover:border-[#1C1917]/25 hover:text-[#1C1917]"
+          >
+            Jak to działa &darr;
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-item lg:mt-2" style="--hero-delay: 200ms">
+        <div class="overflow-hidden rounded-lg border border-[#E7E5E4] bg-white shadow-sm">
+          <div class="border-b border-[#E7E5E4] px-5 py-4">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-[#57534E]">Wyciąg z banku</p>
+            <div class="space-y-1.5 font-mono text-xs text-[#57534E]">
+              <div class="flex justify-between gap-3"><span class="truncate">02.02 &nbsp;PRZELEW WYCH.</span><span class="shrink-0">-1 240,00</span></div>
+              <div class="flex justify-between gap-3"><span class="truncate">03.02 &nbsp;ZAKUP KARTĄ</span><span class="shrink-0">-89,40</span></div>
+              <div class="flex justify-between gap-3"><span class="truncate">03.02 &nbsp;PRZELEW EUR</span><span class="shrink-0">-450,00 &euro;</span></div>
+              <div class="flex justify-between gap-3"><span class="truncate">04.02 &nbsp;OPŁATA</span><span class="shrink-0">-32,00</span></div>
+              <div class="flex justify-between gap-3 opacity-45"><span class="truncate">05.02 &nbsp;PRZELEW WYCH.</span><span class="shrink-0">-2 100,00</span></div>
+              <div class="flex justify-between gap-3 opacity-20"><span class="truncate">05.02 &nbsp;ZAKUP KARTĄ</span><span class="shrink-0">-214,90</span></div>
+            </div>
+            <p class="mt-3 text-xs text-[#57534E]">i jeszcze kilkaset pozycji</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 bg-[#FAFAF9] py-2.5">
+            <span id="flowArrow" class="text-lg text-[#B45309]">&darr;</span>
+            <span class="text-xs font-semibold text-[#B45309]">8 minut</span>
+          </div>
+
+          <div class="border-t border-[#E7E5E4] px-5 py-4">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-[#57534E]">Gotowe sumy na kategorie</p>
+            <div id="sumsList" class="space-y-2 text-sm">
+              <div class="sum-row flex justify-between gap-3"><span class="text-[#1C1917]">Materiały</span><span class="sum-val font-mono font-semibold text-[#1C1917]" data-sum="12480">12 480,00</span></div>
+              <div class="sum-row flex justify-between gap-3"><span class="text-[#1C1917]">Usługi obce</span><span class="sum-val font-mono font-semibold text-[#1C1917]" data-sum="4310.5">4 310,50</span></div>
+              <div class="sum-row flex justify-between gap-3"><span class="text-[#1C1917]">Wynagrodzenia</span><span class="sum-val font-mono font-semibold text-[#1C1917]" data-sum="28900">28 900,00</span></div>
+              <div class="sum-row flex justify-between gap-3"><span class="text-[#1C1917]">Pozostałe</span><span class="sum-val font-mono font-semibold text-[#1C1917]" data-sum="612.3">612,30</span></div>
+            </div>
+            <p class="mt-3 text-xs text-[#57534E]">Kategorie są Twoje. Euro przeliczone po średnim kursie NBP.</p>
+          </div>
+        </div>
+
+        <p class="mt-3 text-center text-xs text-[#57534E]">
+          Przykład poglądowy. U klientki: <span class="font-semibold text-[#1C1917]">3 godziny miesięcznie na 8 minut</span>, zgodność z ręcznym arkuszem 100%.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="border-t border-[#E7E5E4] px-6 py-20">
+    <div class="mx-auto max-w-2xl" data-animate>
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#B45309]">Problem</span>
+      <h2 class="mt-2 mb-8 text-3xl font-bold text-[#1C1917]">
+        To dzieje się przed programem księgowym.
+      </h2>
+      <div class="space-y-4 text-sm leading-relaxed text-[#57534E]">
+        <p>Wyciąg przychodzi jako surowa lista transakcji. Żeby cokolwiek z nim zrobić, ktoś musi przejść go pozycja po pozycji.</p>
+        <p>Każdą transakcję trzeba przypisać do kategorii. Twojej, nie cudzej. Przy rachunku walutowym dochodzi drugi przebieg, bo bank podaje kwoty w euro i nie przelicza ich na złotówki.</p>
+        <p>Na końcu wychodzi kilka liczb. Tyle, ile masz kategorii. I te kilka liczb ktoś wpisuje ręcznie w jedno miejsce.</p>
+        <p><span class="font-semibold text-red-600">Trzy godziny miesięcznie</span> na jednej firmie. Co miesiąc to samo, od nowa.</p>
+        <p>Dlatego to nie zależy od tego, w jakim programie pracujesz. Ta robota dzieje się <span class="text-[#1C1917]">zanim cokolwiek trafi do programu</span>: raz w głowie księgowej, drugi raz w arkuszu.</p>
+        <p class="mt-2 text-base font-semibold text-[#1C1917]">Program nie decyduje, gdzie co należy. <span class="text-[#15803D]">To robi człowiek.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section id="solution" class="border-t border-[#E7E5E4] px-6 py-20">
+    <div class="mx-auto max-w-2xl" data-animate>
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#B45309]">Rozwiązanie</span>
+      <h2 class="mt-2 mb-10 text-3xl font-bold text-[#1C1917]">
+        3 kroki. Na Twoich plikach.<br>Bez zmiany programu.
+      </h2>
+      <div class="space-y-8">
+        <div class="flex gap-4">
+          <div class="min-w-[2rem] text-right text-2xl font-bold text-[#B45309]">1.</div>
+          <div>
+            <h3 class="font-semibold text-[#1C1917]">Opis przypadku <span class="font-normal text-[#57534E]">(mailowo)</span></h3>
+            <p class="mt-1 text-sm leading-relaxed text-[#57534E]">Która firma zjada Ci najwięcej czasu przy wyciągach, jaki ma bank i ile godzin miesięcznie na nią schodzi. Jeśli okaże się, że nie ma czego zdejmować, powiem to wprost.</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="min-w-[2rem] text-right text-2xl font-bold text-[#B45309]">2.</div>
+          <div>
+            <h3 class="font-semibold text-[#1C1917]">Pierwsza firma <span class="font-normal text-[#57534E]">(5 do 7 dni)</span></h3>
+            <p class="mt-1 text-sm leading-relaxed text-[#57534E]">Przekazujesz jeden przykładowy plik i mówisz, jak dzielisz wydatki. Resztę robię ja. Uruchamiam u Ciebie i sprawdzam na Twoich prawdziwych danych, porównując z tym, co dziś liczysz ręcznie.</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="min-w-[2rem] text-right text-2xl font-bold text-[#B45309]">3.</div>
+          <div>
+            <h3 class="font-semibold text-[#1C1917]">Kolejne firmy <span class="font-normal text-[#57534E]">(2 do 3 dni każda)</span></h3>
+            <p class="mt-1 text-sm leading-relaxed text-[#57534E]">Ty decydujesz, które i kiedy. Cena schodzi z każdą kolejną, a opieka ma sufit, więc powyżej ośmiu firm przestaje rosnąć.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KALKULATOR I USŁUGI -->
+  <section id="homik" class="border-t border-[#E7E5E4] px-6 py-20">
+    <div class="mx-auto max-w-3xl" data-animate>
+      <div id="quiz" class="mb-6">
+        <h2 class="mb-2 text-center text-2xl font-bold text-[#1C1917]">
+          Ile kosztuje Cię ręczne rozliczanie
+          <span class="bg-[#B45309] px-1 text-[#FAFAF9]">wyciągów</span>?
+        </h2>
+        <p class="mb-6 text-center text-sm text-[#57534E]">Cztery pytania. Wynik od razu, na miejscu. Nic nie wysyłam i nic nie zapisuję.</p>
+        <Kalkulator />
+      </div>
+
+      <Services />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="border-t border-[#E7E5E4] px-6 py-20">
+    <div class="mx-auto max-w-2xl" data-animate>
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#B45309]">Pytania</span>
+      <h2 class="mt-2 mb-10 text-center text-3xl font-bold text-[#1C1917]">
+        Pytania, które zadajesz<br>zanim zdecydujesz
+      </h2>
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <details class="group border border-[#E7E5E4]">
+            <summary class="cursor-pointer px-5 py-4 text-sm font-semibold text-[#1C1917] transition-colors hover:bg-[#F5F5F4]">
+              {faq.question}
+            </summary>
+            <div class="px-5 pb-4 text-sm leading-relaxed text-[#57534E]">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+      <div class="mt-10 space-y-3 text-center">
+        <p class="text-sm text-[#57534E]">Masz inne pytanie?</p>
+        <p class="text-sm"><a href="mailto:pawel@datasmith.pl" class="text-[#B45309] hover:text-[#D97706]">pawel@datasmith.pl</a></p>
+        <div class="pt-2">
+          <a href="/kontakt" class="inline-block rounded bg-[#B45309] px-6 py-3 text-sm font-semibold text-[#FAFAF9] transition-colors hover:bg-[#D97706]">
+            Opisz swój przypadek
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  .hero-item {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: heroFadeUp 0.6s ease forwards;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+  @keyframes heroFadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .sums-pending .sum-row { opacity: 0; transform: translateY(4px); }
+  .sums-run .sum-row { animation: sumIn 0.45s ease forwards; }
+  .sums-run .sum-row:nth-child(1) { animation-delay: 0ms; }
+  .sums-run .sum-row:nth-child(2) { animation-delay: 240ms; }
+  .sums-run .sum-row:nth-child(3) { animation-delay: 480ms; }
+  .sums-run .sum-row:nth-child(4) { animation-delay: 720ms; }
+  @keyframes sumIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .arrow-run { animation: arrowNudge 0.9s ease-out 1; }
+  @keyframes arrowNudge {
+    0%   { transform: translateY(-3px); opacity: 0.4; }
+    45%  { transform: translateY(2px);  opacity: 1; }
+    100% { transform: translateY(0);    opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-item { animation: none; opacity: 1; transform: none; }
+    .sums-pending .sum-row { opacity: 1; transform: none; }
+    .sums-run .sum-row, .arrow-run { animation: none; }
+  }
+</style>
+
+<script is:inline>
+(function () {
+  var list  = document.getElementById('sumsList');
+  var arrow = document.getElementById('flowArrow');
+  if (!list) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vals   = Array.prototype.slice.call(list.querySelectorAll('.sum-val'));
+  var fmt    = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  if (reduce) return;
+
+  list.classList.add('sums-pending');
+  vals.forEach(function (el) { el.textContent = '...'; });
+
+  function countUp(el, target, delay) {
+    var DUR = 1500;
+    setTimeout(function () {
+      var t0 = null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / DUR);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt.format(target * eased);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = fmt.format(target);
+      }
+      requestAnimationFrame(step);
+    }, delay);
+  }
+
+  function run() {
+    list.classList.remove('sums-pending');
+    list.classList.add('sums-run');
+    if (arrow) arrow.classList.add('arrow-run');
+    vals.forEach(function (el, i) {
+      countUp(el, parseFloat(el.getAttribute('data-sum')), 240 * i);
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { io.disconnect(); setTimeout(run, 550); }
+      });
+    }, { threshold: 0.35 });
+    io.observe(list);
+  } else {
+    run();
+  }
+})();
+</script>
